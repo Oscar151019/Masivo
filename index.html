@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base target="_top">
   <title>Centro de Accesos Operativos Masivo - OASS</title>
   <style>
     :root {
@@ -15,6 +16,9 @@
       --text-main: #102a43;
       --text-muted: #52606d;
       --border: #dce6f2;
+      --error-bg: #fff1f2;
+      --error-text: #b42318;
+      --error-border: #fecdd3;
     }
 
     * {
@@ -23,58 +27,60 @@
 
     body {
       margin: 0;
-      padding: 14px 10px 24px;
+      padding: 16px;
       font-family: 'Segoe UI', Arial, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 85% 10%, rgba(243, 112, 33, 0.08), transparent 36%),
-        radial-gradient(circle at 15% 16%, rgba(29, 99, 184, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(243, 112, 33, 0.08), transparent 34%),
+        radial-gradient(circle at 12% 18%, rgba(29, 99, 184, 0.12), transparent 40%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Marco vertical estilo celular de 6 pulgadas */
-    .phone-frame {
-      width: 100%;
-      max-width: 412px;
-      margin: 0 auto;
+    /* Pantalla de acceso por correo */
+    .gate-wrapper {
+      min-height: calc(100vh - 32px);
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      justify-content: center;
     }
 
-    .topbar {
+    .gate-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--orange-accent);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(15, 44, 89, 0.09);
+    }
+
+    .gate-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--orange-accent);
-      border-radius: 14px;
-      padding: 11px 13px;
-      box-shadow: 0 6px 18px rgba(15, 44, 89, 0.06);
+      margin-bottom: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--navy), var(--blue-accent));
       color: #ffffff;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -83,58 +89,195 @@
     }
 
     .brand-title {
-      font-size: 12.5px;
+      font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.25px;
       color: var(--navy);
+      line-height: 1.25;
     }
 
     .brand-sub {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
     .oass-pill {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.6px;
       color: var(--navy);
       background: #e8f0fa;
       border: 1px solid #c9dcf5;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .vertical-stack {
+    .gate-heading {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .gate-desc {
+      margin: 0 0 18px 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .input-group {
       display: flex;
       flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .input-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .email-input {
+      width: 100%;
+      padding: 11px 13px;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #f8fbff;
+      border: 1px solid #c9dcf5;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .email-input:focus {
+      background: #ffffff;
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.14);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--navy), var(--blue-accent));
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(15, 44, 89, 0.16);
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--error-bg);
+      color: var(--error-text);
+      border: 1px solid var(--error-border);
+    }
+
+    /* Portal principal adaptable a PC y celular */
+    .portal-wrap {
+      display: none;
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
       gap: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--orange-accent);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(15, 44, 89, 0.06);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .user-email-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #f4f7fb;
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      word-break: break-all;
+    }
+
+    .switch-btn {
+      border: 1px solid #c9dcf5;
+      background: #eef5fd;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .switch-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* PC: 4 columnas horizontales */
+    .columns-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
     }
 
     .panel {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 13px 14px;
-      box-shadow: 0 6px 18px rgba(15, 44, 89, 0.05);
+      padding: 14px;
+      box-shadow: 0 8px 24px rgba(15, 44, 89, 0.06);
+      min-width: 0;
     }
 
     .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
       border-bottom: 2px solid #e6eef8;
     }
 
     .panel-title {
       margin: 0;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--navy);
       display: flex;
@@ -144,8 +287,8 @@
 
     .panel-title::before {
       content: "";
-      width: 4px;
-      height: 16px;
+      width: 5px;
+      height: 17px;
       border-radius: 4px;
       background: var(--orange-accent);
       display: inline-block;
@@ -155,31 +298,31 @@
     .btn-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .action-btn {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       text-decoration: none;
       background: #f8fbff;
       color: var(--text-main);
       border: 1px solid #d5e2f0;
       border-left: 4px solid var(--blue-accent);
       border-radius: 10px;
-      padding: 10px 12px;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      padding: 11px 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      min-width: 0;
     }
 
-    .action-btn:hover,
-    .action-btn:active {
+    .action-btn:hover {
       background: #ffffff;
       border-color: var(--blue-accent);
       border-left-color: var(--orange-accent);
-      transform: translateY(-1px);
-      box-shadow: 0 6px 14px rgba(15, 44, 89, 0.09);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(15, 44, 89, 0.10);
     }
 
     .btn-left {
@@ -193,11 +336,13 @@
       font-size: 13.5px;
       font-weight: 700;
       color: var(--navy);
+      line-height: 1.25;
     }
 
     .btn-meta {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-muted);
+      line-height: 1.25;
     }
 
     .btn-arrow {
@@ -214,27 +359,118 @@
       flex-shrink: 0;
     }
 
-    .action-btn:hover .btn-arrow,
-    .action-btn:active .btn-arrow {
+    .action-btn:hover .btn-arrow {
       background: var(--orange-accent);
       color: #ffffff;
+    }
+
+    /* Celular y pantallas medianas: 2 columnas en disposición vertical */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .topbar {
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+
+      .brand-title {
+        font-size: 13px;
+      }
+
+      .columns-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .panel {
+        padding: 11px;
+        border-radius: 12px;
+      }
+
+      .panel-title {
+        font-size: 13.5px;
+      }
+
+      .action-btn {
+        padding: 9px 10px;
+      }
+
+      .btn-label {
+        font-size: 12.5px;
+      }
+
+      .btn-meta {
+        font-size: 10px;
+      }
+
+      .btn-arrow {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+      }
+    }
+
+    /* Pantallas muy angostas (menos de 360px): 1 columna */
+    @media (max-width: 359px) {
+      .columns-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="phone-frame">
+  <div id="gateScreen" class="gate-wrapper">
+    <div class="gate-card">
+      <div class="gate-top">
+        <div class="brand">
+          <div class="brand-badge">e</div>
+          <div>
+            <div class="brand-title">CENTRO DE ACCESOS OPERATIVOS MASIVO</div>
+          </div>
+        </div>
+        <div class="oass-pill">OASS</div>
+      </div>
+
+      <h1 class="gate-heading">Validación de ingreso</h1>
+      <p class="gate-desc">Ingresa tu correo para habilitar el acceso a los enlaces operativos.</p>
+
+      <form id="loginForm" onsubmit="validarCorreo(event)">
+        <div class="input-group">
+          <label class="input-label" for="correoInput">Correo electrónico</label>
+          <input
+            id="correoInput"
+            class="email-input"
+            type="email"
+            placeholder="nombre@empresa.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+        <button type="submit" class="submit-btn">Ingresar</button>
+        <div id="errorMsg" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="portalScreen" class="portal-wrap">
     <div class="topbar">
       <div class="brand">
         <div class="brand-badge">e</div>
         <div>
           <div class="brand-title">CENTRO DE ACCESOS OPERATIVOS MASIVO</div>
-          <div class="brand-sub">Vista vertical móvil</div>
+          <div class="brand-sub">Vista horizontal en PC y 2 columnas en celular</div>
         </div>
       </div>
-      <div class="oass-pill">OASS</div>
+      <div class="topbar-right">
+        <span id="activeEmailBadge" class="user-email-tag"></span>
+        <button type="button" class="switch-btn" onclick="cerrarSesionCorreo()">Cambiar correo</button>
+        <div class="oass-pill">OASS</div>
+      </div>
     </div>
 
-    <div class="vertical-stack">
+    <div class="columns-grid">
       <section class="panel">
         <div class="panel-header">
           <h2 class="panel-title">Formularios</h2>
@@ -328,5 +564,74 @@
       </section>
     </div>
   </div>
+
+  <script>
+    const STORAGE_EMAIL_KEY = 'portal_oass_correo_v1';
+    const CORREOS_PERMITIDOS = [];
+
+    function mostrarError(mensaje) {
+      const box = document.getElementById('errorMsg');
+      box.textContent = mensaje;
+      box.style.display = 'block';
+    }
+
+    function ocultarError() {
+      const box = document.getElementById('errorMsg');
+      box.textContent = '';
+      box.style.display = 'none';
+    }
+
+    function esCorreoPermitido(correo) {
+      const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
+      if (!formatoValido) return false;
+      if (CORREOS_PERMITIDOS.length === 0) return true;
+      return CORREOS_PERMITIDOS.map(c => c.toLowerCase()).includes(correo.toLowerCase());
+    }
+
+    function abrirPortal(correo) {
+      document.getElementById('activeEmailBadge').textContent = correo;
+      document.getElementById('gateScreen').style.display = 'none';
+      document.getElementById('portalScreen').style.display = 'block';
+    }
+
+    function validarCorreo(event) {
+      event.preventDefault();
+      ocultarError();
+      const input = document.getElementById('correoInput');
+      const correo = (input.value || '').trim().toLowerCase();
+
+      if (!esCorreoPermitido(correo)) {
+        mostrarError('Ingresa un correo electrónico válido o autorizado para continuar.');
+        return;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_EMAIL_KEY, correo);
+      } catch (e) {}
+
+      abrirPortal(correo);
+    }
+
+    function cerrarSesionCorreo() {
+      try {
+        localStorage.removeItem(STORAGE_EMAIL_KEY);
+      } catch (e) {}
+      document.getElementById('portalScreen').style.display = 'none';
+      document.getElementById('gateScreen').style.display = 'flex';
+      document.getElementById('correoInput').value = '';
+      ocultarError();
+    }
+
+    (function init() {
+      let guardado = '';
+      try {
+        guardado = (localStorage.getItem(STORAGE_EMAIL_KEY) || '').trim().toLowerCase();
+      } catch (e) {}
+
+      if (guardado && esCorreoPermitido(guardado)) {
+        abrirPortal(guardado);
+      }
+    })();
+  </script>
 </body>
 </html>
