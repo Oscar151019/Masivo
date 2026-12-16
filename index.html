@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
   <title>Centro de Accesos Operativos Masivo - OASS</title>
   <style>
     :root {
@@ -23,52 +23,58 @@
 
     body {
       margin: 0;
-      padding: 18px;
+      padding: 14px 10px 24px;
       font-family: 'Segoe UI', Arial, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 88% 12%, rgba(243, 112, 33, 0.08), transparent 34%),
-        radial-gradient(circle at 12% 18%, rgba(29, 99, 184, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(243, 112, 33, 0.08), transparent 36%),
+        radial-gradient(circle at 15% 16%, rgba(29, 99, 184, 0.12), transparent 42%),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       min-height: 100vh;
+      display: flex;
+      justify-content: center;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
     }
 
-    .portal-wrap {
-      max-width: 1480px;
-      min-width: 920px;
+    /* Marco vertical estilo celular de 6 pulgadas */
+    .phone-frame {
+      width: 100%;
+      max-width: 412px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.94);
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.96);
       border: 1px solid var(--border);
       border-top: 3px solid var(--orange-accent);
-      border-radius: 12px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(15, 44, 89, 0.06);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 0 6px 18px rgba(15, 44, 89, 0.06);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 9px;
+      min-width: 0;
     }
 
     .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
       background: linear-gradient(135deg, var(--navy), var(--blue-accent));
       color: #ffffff;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -77,57 +83,58 @@
     }
 
     .brand-title {
-      font-size: 15px;
+      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
       color: var(--navy);
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 10.5px;
       color: var(--text-muted);
+      margin-top: 2px;
     }
 
     .oass-pill {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       color: var(--navy);
       background: #e8f0fa;
       border: 1px solid #c9dcf5;
-      padding: 6px 14px;
+      padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .columns-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(210px, 1fr));
-      gap: 16px;
-      align-items: start;
+    .vertical-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .panel {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 8px 24px rgba(15, 44, 89, 0.06);
+      padding: 13px 14px;
+      box-shadow: 0 6px 18px rgba(15, 44, 89, 0.05);
     }
 
     .panel-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
       border-bottom: 2px solid #e6eef8;
     }
 
     .panel-title {
       margin: 0;
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--navy);
       display: flex;
@@ -137,8 +144,8 @@
 
     .panel-title::before {
       content: "";
-      width: 5px;
-      height: 18px;
+      width: 4px;
+      height: 16px;
       border-radius: 4px;
       background: var(--orange-accent);
       display: inline-block;
@@ -148,7 +155,7 @@
     .btn-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .action-btn {
@@ -162,16 +169,17 @@
       border: 1px solid #d5e2f0;
       border-left: 4px solid var(--blue-accent);
       border-radius: 10px;
-      padding: 12px 13px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+      padding: 10px 12px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .action-btn:hover {
+    .action-btn:hover,
+    .action-btn:active {
       background: #ffffff;
       border-color: var(--blue-accent);
       border-left-color: var(--orange-accent);
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 44, 89, 0.10);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(15, 44, 89, 0.09);
     }
 
     .btn-left {
@@ -182,23 +190,23 @@
     }
 
     .btn-label {
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--navy);
     }
 
     .btn-meta {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
     .btn-arrow {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--blue-accent);
       background: #eaf2fc;
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 7px;
       display: flex;
       align-items: center;
@@ -206,26 +214,27 @@
       flex-shrink: 0;
     }
 
-    .action-btn:hover .btn-arrow {
+    .action-btn:hover .btn-arrow,
+    .action-btn:active .btn-arrow {
       background: var(--orange-accent);
       color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <div class="portal-wrap">
+  <div class="phone-frame">
     <div class="topbar">
       <div class="brand">
         <div class="brand-badge">e</div>
         <div>
           <div class="brand-title">CENTRO DE ACCESOS OPERATIVOS MASIVO</div>
-          <div class="brand-sub">Desliza horizontalmente en celular para ver las 4 columnas</div>
+          <div class="brand-sub">Vista vertical móvil</div>
         </div>
       </div>
       <div class="oass-pill">OASS</div>
     </div>
 
-    <div class="columns-grid">
+    <div class="vertical-stack">
       <section class="panel">
         <div class="panel-header">
           <h2 class="panel-title">Formularios</h2>
