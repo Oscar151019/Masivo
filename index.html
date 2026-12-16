@@ -15,9 +15,6 @@
       --text-main: #102a43;
       --text-muted: #52606d;
       --border: #dce6f2;
-      --error-bg: #fff1f2;
-      --error-text: #b42318;
-      --error-border: #fecdd3;
     }
 
     * {
@@ -38,31 +35,24 @@
       -webkit-overflow-scrolling: touch;
     }
 
-    /* Pantalla de ingreso por correo */
-    .gate-wrapper {
-      min-height: calc(100vh - 36px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .portal-wrap {
+      max-width: 1480px;
+      min-width: 920px;
+      margin: 0 auto;
     }
 
-    .gate-card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--orange-accent);
-      border-radius: 16px;
-      padding: 26px 24px;
-      box-shadow: 0 12px 30px rgba(15, 44, 89, 0.09);
-    }
-
-    .gate-top {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--orange-accent);
+      border-radius: 12px;
+      padding: 12px 18px;
       margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(15, 44, 89, 0.06);
     }
 
     .brand {
@@ -72,8 +62,8 @@
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 9px;
       background: linear-gradient(135deg, var(--navy), var(--blue-accent));
       color: #ffffff;
@@ -109,138 +99,6 @@
       border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
-    }
-
-    .gate-heading {
-      margin: 0 0 6px 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .gate-desc {
-      margin: 0 0 18px 0;
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .input-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
-    .input-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .email-input {
-      width: 100%;
-      padding: 11px 13px;
-      font-size: 14px;
-      color: var(--text-main);
-      background: #f8fbff;
-      border: 1px solid #c9dcf5;
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-    }
-
-    .email-input:focus {
-      background: #ffffff;
-      border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.14);
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--navy), var(--blue-accent));
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
-    }
-
-    .submit-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px rgba(15, 44, 89, 0.16);
-    }
-
-    .error-msg {
-      display: none;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--error-bg);
-      color: var(--error-text);
-      border: 1px solid var(--error-border);
-    }
-
-    /* Portal principal */
-    .portal-wrap {
-      display: none;
-      max-width: 1480px;
-      min-width: 920px;
-      margin: 0 auto;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--orange-accent);
-      border-radius: 12px;
-      padding: 12px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(15, 44, 89, 0.06);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .user-email-tag {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: #f4f7fb;
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .switch-btn {
-      border: 1px solid #c9dcf5;
-      background: #eef5fd;
-      color: var(--navy);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .switch-btn:hover {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
     }
 
     .columns-grid {
@@ -355,40 +213,7 @@
   </style>
 </head>
 <body>
-  <div id="gateScreen" class="gate-wrapper">
-    <div class="gate-card">
-      <div class="gate-top">
-        <div class="brand">
-          <div class="brand-badge">e</div>
-          <div>
-            <div class="brand-title">CENTRO DE ACCESOS OPERATIVOS MASIVO</div>
-          </div>
-        </div>
-        <div class="oass-pill">OASS</div>
-      </div>
-
-      <h1 class="gate-heading">Validación de ingreso</h1>
-      <p class="gate-desc">Ingresa tu correo para habilitar el acceso a los enlaces operativos.</p>
-
-      <form id="loginForm" onsubmit="validarCorreo(event)">
-        <div class="input-group">
-          <label class="input-label" for="correoInput">Correo electrónico</label>
-          <input
-            id="correoInput"
-            class="email-input"
-            type="email"
-            placeholder="nombre@empresa.com"
-            autocomplete="email"
-            required
-          >
-        </div>
-        <button type="submit" class="submit-btn">Ingresar</button>
-        <div id="errorMsg" class="error-msg"></div>
-      </form>
-    </div>
-  </div>
-
-  <div id="portalScreen" class="portal-wrap">
+  <div class="portal-wrap">
     <div class="topbar">
       <div class="brand">
         <div class="brand-badge">e</div>
@@ -397,11 +222,7 @@
           <div class="brand-sub">Desliza horizontalmente en celular para ver las 4 columnas</div>
         </div>
       </div>
-      <div class="topbar-right">
-        <span id="activeEmailBadge" class="user-email-tag"></span>
-        <button type="button" class="switch-btn" onclick="cerrarSesionCorreo()">Cambiar correo</button>
-        <div class="oass-pill">OASS</div>
-      </div>
+      <div class="oass-pill">OASS</div>
     </div>
 
     <div class="columns-grid">
@@ -498,74 +319,5 @@
       </section>
     </div>
   </div>
-
-  <script>
-    const STORAGE_EMAIL_KEY = 'portal_oass_correo_v1';
-    const CORREOS_PERMITIDOS = [];
-
-    function mostrarError(mensaje) {
-      const box = document.getElementById('errorMsg');
-      box.textContent = mensaje;
-      box.style.display = 'block';
-    }
-
-    function ocultarError() {
-      const box = document.getElementById('errorMsg');
-      box.textContent = '';
-      box.style.display = 'none';
-    }
-
-    function esCorreoPermitido(correo) {
-      const formatoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo);
-      if (!formatoValido) return false;
-      if (CORREOS_PERMITIDOS.length === 0) return true;
-      return CORREOS_PERMITIDOS.map(c => c.toLowerCase()).includes(correo.toLowerCase());
-    }
-
-    function abrirPortal(correo) {
-      document.getElementById('activeEmailBadge').textContent = correo;
-      document.getElementById('gateScreen').style.display = 'none';
-      document.getElementById('portalScreen').style.display = 'block';
-    }
-
-    function validarCorreo(event) {
-      event.preventDefault();
-      ocultarError();
-      const input = document.getElementById('correoInput');
-      const correo = (input.value || '').trim().toLowerCase();
-
-      if (!esCorreoPermitido(correo)) {
-        mostrarError('Ingresa un correo electrónico válido o autorizado para continuar.');
-        return;
-      }
-
-      try {
-        localStorage.setItem(STORAGE_EMAIL_KEY, correo);
-      } catch (e) {}
-
-      abrirPortal(correo);
-    }
-
-    function cerrarSesionCorreo() {
-      try {
-        localStorage.removeItem(STORAGE_EMAIL_KEY);
-      } catch (e) {}
-      document.getElementById('portalScreen').style.display = 'none';
-      document.getElementById('gateScreen').style.display = 'flex';
-      document.getElementById('correoInput').value = '';
-      ocultarError();
-    }
-
-    (function init() {
-      let guardado = '';
-      try {
-        guardado = (localStorage.getItem(STORAGE_EMAIL_KEY) || '').trim().toLowerCase();
-      } catch (e) {}
-
-      if (guardado && esCorreoPermitido(guardado)) {
-        abrirPortal(guardado);
-      }
-    })();
-  </script>
 </body>
 </html>
